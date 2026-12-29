@@ -26,7 +26,6 @@ services:
     runtime: docker
     rootDir: inference
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /health
     envVars:
       - key: KAFKA_ENABLED
         value: "false"
