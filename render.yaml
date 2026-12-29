@@ -18,6 +18,14 @@ services:
         sync: false
       - key: KAFKA_BROKERS
         sync: false
+      - key: KAFKA_SSL
+        value: "true"
+      - key: KAFKA_SASL_MECHANISM
+        value: PLAIN
+      - key: KAFKA_USERNAME
+        sync: false
+      - key: KAFKA_PASSWORD
+        sync: false
       - key: KAFKA_TOPIC
         value: visiontrack.detections
       - key: INFERENCE_URL
@@ -33,6 +41,14 @@ services:
     healthCheckPath: /health
     envVars:
       - key: KAFKA_BROKERS
+        sync: false
+      - key: KAFKA_SSL
+        value: "true"
+      - key: KAFKA_SASL_MECHANISM
+        value: PLAIN
+      - key: KAFKA_USERNAME
+        sync: false
+      - key: KAFKA_PASSWORD
         sync: false
       - key: KAFKA_TOPIC
         value: visiontrack.detections
