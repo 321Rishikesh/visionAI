@@ -1,5 +1,4 @@
 import logging
-import os
 import cv2
 import numpy as np
 from fastapi import FastAPI, Request, HTTPException
@@ -18,9 +17,6 @@ def health():
 
 @app.post("/detect")
 async def detect(request: Request, source: str = "image"):
-    expected_token = os.getenv("INFERENCE_TOKEN")
-    if expected_token and request.headers.get("x-inference-token") != expected_token:
-        raise HTTPException(403, "Invalid inference service token")
     if source not in {"image", "video", "webcam"}:
         raise HTTPException(400, "Invalid source")
     if request.headers.get("content-type", "").split(";")[0] not in {"image/jpeg", "image/png"}:

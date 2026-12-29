@@ -13,7 +13,7 @@
 
 ## Render deployment
 
-Push the repository to GitHub and create a new Render Blueprint from `render.yaml`. The Render Blueprint sets `KAFKA_ENABLED=false`, so MongoDB Atlas is enough for the first deployment; local Compose still uses Kafka by default. Set the Blueprint variables marked `sync: false`. After the services are created, set `INFERENCE_URL` on the backend to the public inference service URL, set the same random `INFERENCE_TOKEN` on both backend and inference, set `VITE_API_URL` on the frontend to the public backend URL, and set `FRONTEND_URL` on the backend to the public frontend URL. Render builds the frontend as a static site and runs the NestJS and FastAPI Dockerfiles as separate services.
+Push the repository to GitHub and create a new Render Blueprint from `render.yaml`. Use MongoDB Atlas and a managed Kafka provider; do not use the local `mongo` and `kafka` Compose services in production. Set the Blueprint variables marked `sync: false`. After the services are created, set `INFERENCE_URL` on the backend to the private inference service address, `VITE_API_URL` on the frontend to the public backend URL, and `FRONTEND_URL` on the backend to the public frontend URL. Render builds the frontend as a static site and runs the NestJS and FastAPI Dockerfiles as separate services.
 
 ## Run training directly on your computer (optional)
 Install Python 3.11 (check `py -3.11 --version`). In root PowerShell:
