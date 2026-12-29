@@ -7,6 +7,8 @@ class Publisher:
         self.producer = None
         self.lock = Lock()
     def publish(self, event):
+        if os.getenv("KAFKA_ENABLED", "true").lower() == "false":
+            return
         from kafka import KafkaProducer
         with self.lock:
             if self.producer is None:

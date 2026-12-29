@@ -24,7 +24,7 @@ See [Windows setup](docs/WINDOWS_SETUP.md), [Architecture](docs/ARCHITECTURE.md)
 
 ## Render deployment
 
-The repository includes [render.yaml](render.yaml) for a split deployment: a backend web service, a private FastAPI inference service, and a static frontend. Render does not run this local Docker Compose file as one production unit. Before creating the Blueprint, provision MongoDB Atlas and a managed Kafka cluster. In the Render dashboard, set the secret variables marked `sync: false`: `JWT_SECRET`, `MONGO_URL`, `KAFKA_BROKERS`, `INFERENCE_URL`, `FRONTEND_URL`, and `VITE_API_URL`.
+The repository includes [render.yaml](render.yaml) for a split deployment: a backend web service, a private FastAPI inference service, and a static frontend. Render does not run this local Docker Compose file as one production unit. The Render Blueprint disables Kafka and stores authenticated detection events directly in MongoDB, so only MongoDB Atlas is required for the first deployment. In the Render dashboard, set the secret variables marked `sync: false`: `JWT_SECRET`, `MONGO_URL`, `INFERENCE_URL`, `FRONTEND_URL`, and `VITE_API_URL`.
 
 Use the Render internal hostname for `INFERENCE_URL` (for example, `http://visiontrack-inference:8000`), the public backend URL for `VITE_API_URL`, and the public frontend URL for `FRONTEND_URL`. The backend listens on Render's `PORT` automatically; local Compose continues to use port 3000 by default.
 
