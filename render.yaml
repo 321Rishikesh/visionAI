@@ -18,17 +18,22 @@ services:
         sync: false
       - key: INFERENCE_URL
         sync: false
+      - key: INFERENCE_TOKEN
+        sync: false
       - key: FRONTEND_URL
         sync: false
 
-  - type: pserv
+  - type: web
     name: visiontrack-inference
     runtime: docker
     rootDir: inference
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
     envVars:
       - key: KAFKA_ENABLED
         value: "false"
+      - key: INFERENCE_TOKEN
+        sync: false
       - key: MODEL_PATH
         value: /models/yolo11n.pt
       - key: CONFIDENCE
