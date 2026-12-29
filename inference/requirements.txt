@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+ultralytics==8.3.143
+opencv-python==4.11.0.86
+onnxruntime==1.22.0
+onnx==1.17.0
+kafka-python==2.2.15

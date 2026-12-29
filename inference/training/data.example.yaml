@@ -1,0 +1,8 @@
+# Copy to data.yaml and change path to your absolute dataset root.
+# On Windows use forward slashes, e.g. C:/Users/YourName/visiontrack/datasets/custom
+path: /absolute/path/to/datasets/custom
+train: images/train
+val: images/val
+names:
+  0: bottle
+  1: cup
